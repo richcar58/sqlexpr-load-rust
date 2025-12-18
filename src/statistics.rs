@@ -7,13 +7,9 @@ pub struct ClassStatistics {
     pub total_evaluations: usize,
     pub unique_expressions: usize,
     pub total_time_secs: f64,
-    pub total_time_mins: f64,
     pub min_time_secs: f64,
-    pub min_time_mins: f64,
     pub max_time_secs: f64,
-    pub max_time_mins: f64,
     pub avg_time_secs: f64,
-    pub avg_time_mins: f64,
     pub stdev_secs: f64,
 }
 
@@ -33,21 +29,13 @@ impl ClassStatistics {
             total_evaluations: timings.evaluation_count,
             unique_expressions: timings.unique_expr_count,
             total_time_secs: timings.accumulated_time,
-            total_time_mins: timings.accumulated_time / 60.0,
             min_time_secs: if timings.min_time == f64::MAX {
                 0.0
             } else {
                 timings.min_time
             },
-            min_time_mins: if timings.min_time == f64::MAX {
-                0.0
-            } else {
-                timings.min_time / 60.0
-            },
             max_time_secs: timings.max_time,
-            max_time_mins: timings.max_time / 60.0,
             avg_time_secs: avg,
-            avg_time_mins: avg / 60.0,
             stdev_secs: stdev,
         }
     }

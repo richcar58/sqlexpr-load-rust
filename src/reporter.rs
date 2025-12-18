@@ -11,6 +11,7 @@ pub struct FailedTest {
 
 /// Overall statistics across all complexity classes
 pub struct OverallStats {
+    pub iterations: usize,
     pub total_expressions: usize,
     pub total_evaluations: usize,
     pub total_time_secs: f64,
@@ -33,6 +34,10 @@ pub fn generate_timings_report(
     // Overall statistics
     report.push_str("## Overall Statistics\n\n");
     report.push_str(&format!(
+        "- **Iterations**: {}\n",
+        overall.iterations
+    ));
+    report.push_str(&format!(
         "- **Total Expressions Evaluated**: {}\n",
         overall.total_expressions
     ));
@@ -41,9 +46,8 @@ pub fn generate_timings_report(
         overall.total_evaluations
     ));
     report.push_str(&format!(
-        "- **Total Execution Time**: {:.6} seconds ({:.4} minutes)\n",
-        overall.total_time_secs,
-        overall.total_time_secs / 60.0
+        "- **Total Execution Time**: {:.3} ms\n",
+        overall.total_time_secs * 1000.0
     ));
     report.push_str(&format!(
         "- **Failed Evaluations**: {}\n\n",
@@ -59,29 +63,49 @@ pub fn generate_timings_report(
             stat.complexity, stat.unique_expressions
         ));
 
-        // Timing table
-        report.push_str("| Metric | Seconds | Minutes |\n");
-        report.push_str("|--------|---------|---------|\\n");
-        report.push_str(&format!(
-            "| Total Time | {:.6} | {:.4} |\n",
-            stat.total_time_secs, stat.total_time_mins
-        ));
-        report.push_str(&format!(
-            "| Min Time | {:.6} | {:.4} |\n",
-            stat.min_time_secs, stat.min_time_mins
-        ));
-        report.push_str(&format!(
-            "| Max Time | {:.6} | {:.4} |\n",
-            stat.max_time_secs, stat.max_time_mins
-        ));
-        report.push_str(&format!(
-            "| Average Time | {:.6} | {:.4} |\n",
-            stat.avg_time_secs, stat.avg_time_mins
-        ));
-        report.push_str(&format!(
-            "| Std Deviation | {:.6} | - |\n\n",
-            stat.stdev_secs
-        ));
+        // Calculate column widths for this complexity class
+        let metrics = vec![
+            ("Total Time", stat.total_time_secs * 1000.0),
+            ("Min Time", stat.min_time_secs * 1000.0),
+            ("Max Time", stat.max_time_secs * 1000.0),
+            ("Average Time", stat.avg_time_secs * 1000.0),
+            ("Std Deviation", stat.stdev_secs * 1000.0),
+        ];
+
+        // Find max widths for each column
+        let metric_col_width = metrics
+            .iter()
+            .map(|(name, _)| name.len())
+            .max()
+            .unwrap_or(6)
+            .max(6); // "Metric" header is 6 chars
+
+        let ms_col_width = metrics
+            .iter()
+            .map(|(_, value)| format!("{:.6}", value).len())
+            .max()
+            .unwrap_or(13)
+            .max(13); // "Milliseconds" header is 13 chars
+
+        // Add padding (2 spaces on each side)
+        let metric_width = metric_col_width + 2;
+        let ms_width = ms_col_width + 2;
+
+        // Build table with dynamic widths
+        let metric_header = format!("{:^width$}", "Metric", width = metric_width);
+        let ms_header = format!("{:^width$}", "Milliseconds", width = ms_width);
+        report.push_str(&format!("|{}|{}|\n", metric_header, ms_header));
+
+        let metric_sep = "-".repeat(metric_width);
+        let ms_sep = "-".repeat(ms_width);
+        report.push_str(&format!("|{}|{}|\n", metric_sep, ms_sep));
+
+        for (metric_name, value) in metrics {
+            let metric_cell = format!("{:width$}", format!(" {}", metric_name), width = metric_width);
+            let value_cell = format!("{:>width$.6} ", value, width = ms_width - 1);
+            report.push_str(&format!("|{}|{}|\n", metric_cell, value_cell));
+        }
+        report.push_str("\n");
 
         // Additional details
         report.push_str(&format!(

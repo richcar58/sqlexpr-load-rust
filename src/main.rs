@@ -112,6 +112,7 @@ fn main() -> Result<(), anyhow::Error> {
     let total_failures = error_list.len();
 
     let overall = OverallStats {
+        iterations: args.iterations,
         total_expressions,
         total_evaluations,
         total_time_secs,
@@ -140,9 +141,8 @@ fn main() -> Result<(), anyhow::Error> {
     println!("Total expressions: {}", total_expressions);
     println!("Total evaluations: {}", total_evaluations);
     println!(
-        "Total time: {:.6} seconds ({:.4} minutes)",
-        total_time_secs,
-        total_time_secs / 60.0
+        "Total time: {:.3} ms",
+        total_time_secs * 1000.0
     );
     println!("Failed evaluations: {}", total_failures);
     println!("\nReports generated in output/ directory");

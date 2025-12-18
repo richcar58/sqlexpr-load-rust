@@ -66,3 +66,7 @@ It looks like complexity.rs is miscounting logical AND operators by misidentifyi
    f92 NOT BETWEEN 20 AND 30
 ```
 The "AND" between the lower value (20) and upper value (30) in this example should not be counted when calculating the complexity class of an expression.  In general, detect when "AND" is part of a BETWEEN clause and don't include it in complexity class calculations.
+
+The next improvements have to do with output formatting.  Please change all timings to be reported only in milliseconds instead of seconds or minutes.  In addition, let's make all column widths in the output tables to be wide enough to hold the longest metric string value plus padding.
+
+Very nice.  In the Overall Statistics section, let the first item be **Iterations**: <--iterations>
