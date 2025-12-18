@@ -1,4 +1,3 @@
-use std::collections::HashMap;
 
 /// Tracks timing data for all expressions in a single complexity class
 #[derive(Debug, Clone)]
@@ -43,9 +42,6 @@ impl Default for ClassTimings {
         Self::new()
     }
 }
-
-/// HashMap mapping complexity class (number of AND/OR operators) to timing data
-pub type ClassTimingsMap = HashMap<usize, ClassTimings>;
 
 #[cfg(test)]
 mod tests {

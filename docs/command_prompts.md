@@ -70,3 +70,5 @@ The "AND" between the lower value (20) and upper value (30) in this example shou
 The next improvements have to do with output formatting.  Please change all timings to be reported only in milliseconds instead of seconds or minutes.  In addition, let's make all column widths in the output tables to be wide enough to hold the longest metric string value plus padding.
 
 Very nice.  In the Overall Statistics section, let the first item be **Iterations**: <--iterations>
+
+Let's output a timestamp in both local time and in UTC as the first item in the Overall Statistics section.  The timestamp is taken when processing begins.

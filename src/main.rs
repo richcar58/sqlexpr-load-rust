@@ -41,6 +41,10 @@ fn main() -> Result<(), anyhow::Error> {
     let mut error_list: Vec<FailedTest> = Vec::new();
     let mut failed_expr_indices: HashSet<usize> = HashSet::new();
 
+    // Capture start time when processing begins
+    let start_time_local = chrono::Local::now();
+    let start_time_utc = chrono::Utc::now();
+
     // Main evaluation loop
     println!("Evaluating expressions...");
     for (idx, test) in tests.iter().enumerate() {
@@ -67,7 +71,7 @@ fn main() -> Result<(), anyhow::Error> {
         // Get or create complexity class entry
         let timings = class_timings
             .entry(complexity)
-            .or_insert_with(ClassTimings::new);
+            .or_default();
 
         // Increment unique expression count (once per expression)
         timings.increment_unique_expr();
@@ -112,6 +116,8 @@ fn main() -> Result<(), anyhow::Error> {
     let total_failures = error_list.len();
 
     let overall = OverallStats {
+        start_time_local,
+        start_time_utc,
         iterations: args.iterations,
         total_expressions,
         total_evaluations,

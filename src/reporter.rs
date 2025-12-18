@@ -11,6 +11,8 @@ pub struct FailedTest {
 
 /// Overall statistics across all complexity classes
 pub struct OverallStats {
+    pub start_time_local: chrono::DateTime<chrono::Local>,
+    pub start_time_utc: chrono::DateTime<chrono::Utc>,
     pub iterations: usize,
     pub total_expressions: usize,
     pub total_evaluations: usize,
@@ -33,6 +35,14 @@ pub fn generate_timings_report(
 
     // Overall statistics
     report.push_str("## Overall Statistics\n\n");
+    report.push_str(&format!(
+        "- **Start Time (Local)**: {}\n",
+        overall.start_time_local.format("%Y-%m-%d %H:%M:%S %Z")
+    ));
+    report.push_str(&format!(
+        "- **Start Time (UTC)**: {}\n",
+        overall.start_time_utc.format("%Y-%m-%d %H:%M:%S %Z")
+    ));
     report.push_str(&format!(
         "- **Iterations**: {}\n",
         overall.iterations
@@ -105,7 +115,7 @@ pub fn generate_timings_report(
             let value_cell = format!("{:>width$.6} ", value, width = ms_width - 1);
             report.push_str(&format!("|{}|{}|\n", metric_cell, value_cell));
         }
-        report.push_str("\n");
+        report.push('\n');
 
         // Additional details
         report.push_str(&format!(
