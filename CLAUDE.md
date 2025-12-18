@@ -14,6 +14,8 @@ The program reads test data from `resources/complex_expressions.json`, times exp
 
 **Complexity Class**: A set of expressions with the same expression complexity. The program groups all timing statistics by complexity class.
 
+**Iteration**: A single evaluation of an expression. Multiple iterations provide more reliable timing statistics through repeated measurements.
+
 ## Build and Run Commands
 
 ```bash
@@ -40,7 +42,11 @@ cargo run --release -- --iterations 1000
 - `value_map`: HashMap of variable bindings (e.g., `{"s57": "a", "s69": "bananaz"}`)
 
 **Outputs**:
-- `output/test_timings.md`: Statistics for each complexity class including total time, min/max/average times, standard deviation
+- `output/test_timings.md`: Comprehensive statistics including:
+  - Overall statistics with timestamps (local and UTC), iterations, expression counts, execution time
+  - Per-complexity-class tables with total time, min/max/average times, standard deviation
+  - All timing values reported in milliseconds with 6 decimal places
+  - Dynamic column widths that adjust to fit the longest values
 - `output/failed_tests.md`: Failed evaluations with JSON objects and error messages (only created if errors occur)
 
 ## Core Library Integration
@@ -50,36 +56,85 @@ The program integrates with the `sqlexpr-rust` library via:
 Evaluate::evaluate(input: &str, map: &HashMap<String, RuntimeValue>)
 ```
 
-This function evaluates SQL boolean expressions with variable bindings. Each expression is timed and results are grouped by complexity class for statistical analysis.
+This function evaluates SQL boolean expressions with variable bindings. Each expression is timed using `std::time::Instant` with microsecond precision, and results are grouped by complexity class for statistical analysis.
+
+## Project Structure
+
+```
+src/
+├── main.rs          # Entry point, orchestrates the entire load test process
+├── cli.rs           # Command-line argument parsing using clap
+├── input.rs         # JSON test data loading and deserialization
+├── complexity.rs    # Expression complexity calculation (counts AND/OR operators)
+├── evaluator.rs     # Timed expression evaluation wrapper
+├── timings.rs       # ClassTimings struct for accumulating timing data
+├── statistics.rs    # Statistical calculations (mean, stdev) and ClassStatistics struct
+└── reporter.rs      # Markdown report generation with dynamic column widths
+```
 
 ## Statistics Tracking
 
 The program maintains a `class_timings` hash table where:
-- **Keys**: Integer complexity class identifiers
-- **Values**: Timing structures tracking:
-  - Accumulated execution time
+- **Keys**: Integer complexity class identifiers (0 to N)
+- **Values**: `ClassTimings` structures tracking:
+  - Accumulated execution time (in seconds internally, converted to milliseconds for output)
   - Minimum and maximum execution times
-  - Total number of evaluations
+  - Total number of evaluations (expressions × iterations)
   - Number of unique expressions
-  - All times are in seconds (floating point)
+  - Vector of individual timing measurements for standard deviation calculation
+
+Statistical processing:
+- Timing data is collected in seconds (f64) during evaluation
+- `ClassStatistics::from_timings()` converts raw timing data into statistical summaries
+- Standard deviation uses Bessel's correction (n-1 denominator) for sample statistics
+- All output is formatted in milliseconds with 6 decimal places
+
+## Output Formatting
+
+**Timestamps**:
+- Captured when processing begins (before first expression evaluation)
+- Displayed in both local time and UTC at the top of Overall Statistics
+- Format: `YYYY-MM-DD HH:MM:SS TZ`
+
+**Tables**:
+- Markdown tables with dynamic column widths
+- Column widths calculated to fit the longest metric name and value
+- Padding added for readability (2 spaces on each side)
+- Metric names left-aligned, timing values right-aligned
+- 6 decimal places for all millisecond values
 
 ## Command Line Parameters
 
 - `--iterations N`: Number of times to evaluate each expression (default: 1, must be ≥ 1)
+  - Higher iteration counts provide more reliable statistical measurements
+  - Recommended: 100-1000 for production load testing
 
 ## Error Handling
 
 If `Evaluate::evaluate()` returns an error:
 - The complete JSON object and error message are saved to an `error_list`
-- That expression is not evaluated again
+- That expression is marked as failed and not evaluated again (skipped in subsequent iterations)
 - Failed evaluations are written to `output/failed_tests.md`
+- The expression is excluded from timing statistics but counted in the failure total
 
-## Development Notes
+## Implementation Details
 
-The codebase is currently skeletal (`src/main.rs` contains only "Hello, world!"). Full implementation requirements are documented in `docs/command_prompts.md`.
+**Complexity Calculation**: Uses regex pattern matching to count occurrences of " OR " and " AND " (case-sensitive, with surrounding spaces) in the expression string.
 
-When implementing, ensure:
-- All statistics include both seconds and minutes for human readability
-- Standard deviation is calculated for each complexity class
-- Output files are formatted for easy human consumption
-- Complexity class is determined by counting AND/OR operators in the expression
+**Progress Reporting**: Prints status every 1000 expressions to provide feedback during long-running tests.
+
+**Memory Management**: All timing measurements are stored in memory for standard deviation calculation. For very large test sets with many iterations, this could consume significant memory.
+
+**Precision**: Uses `std::time::Instant` for high-resolution timing measurements, typically nanosecond precision on modern systems, aggregated to microsecond-level accuracy in the output.
+
+## Development Guidelines
+
+When modifying this codebase:
+- Maintain millisecond-only output format (no seconds or minutes)
+- Preserve dynamic column width calculation for readability
+- Keep statistical calculations using Bessel's correction (n-1)
+- Ensure timestamps are captured before processing begins
+- Maintain the separation of concerns across modules
+- Use appropriate precision (6 decimal places) for timing output
+- Test with both small and large iteration counts
+- Verify output formatting with values of varying magnitudes

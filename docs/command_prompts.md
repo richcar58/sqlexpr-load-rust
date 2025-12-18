@@ -72,3 +72,20 @@ The next improvements have to do with output formatting.  Please change all timi
 Very nice.  In the Overall Statistics section, let the first item be **Iterations**: <--iterations>
 
 Let's output a timestamp in both local time and in UTC as the first item in the Overall Statistics section.  The timestamp is taken when processing begins.
+
+## Finalizing Release 1.0.0
+
+Everything looks good for Release 1.0.0!  
+
+Create an MIT license in a file named LICENSE.
+
+Create a README.md file that:
+1. Give an overview of what this project does and its purpose.
+    1. Reference this project's github repository at https://github.com/richcar58/sqlexpr-load-rust.
+    2. Point the user to the input file *resources/complex_expressions.json*.
+2. Give directions on how to compile the code.
+3. Give directions on how to run the code and supported command line parameters.
+
+Update CLAUDE.MD with the latest design and features descriptions.
+
+Create a RELEASE_NOTES.md file that provides basic information on release 1.0.0.
