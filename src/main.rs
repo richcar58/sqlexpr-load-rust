@@ -28,9 +28,29 @@ fn main() -> Result<(), anyhow::Error> {
         args.iterations
     );
 
+    // Resolve input file path
+    let input_path = if std::path::Path::new(&args.input).is_absolute() {
+        std::path::PathBuf::from(&args.input)
+    } else {
+        std::path::PathBuf::from("resources").join(&args.input)
+    };
+
+    // Validate file exists
+    if !input_path.exists() {
+        return Err(anyhow::anyhow!(
+            "Input file not found: {}\nSpecified: {}",
+            input_path.display(),
+            args.input
+        ));
+    }
+
+    // Canonicalize for reporting
+    let canonical_input_path = std::fs::canonicalize(&input_path)?;
+    let input_path_str = canonical_input_path.to_string_lossy().to_string();
+
     // Load test expressions from JSON
-    println!("Loading test expressions from resources/complex_expressions.json...");
-    let tests = load_tests("resources/complex_expressions.json")?;
+    println!("Loading test expressions from {}...", input_path.display());
+    let tests = load_tests(input_path.to_str().unwrap())?;
     println!("Loaded {} test expressions", tests.len());
 
     // Create output directory if needed
@@ -116,6 +136,7 @@ fn main() -> Result<(), anyhow::Error> {
     let total_failures = error_list.len();
 
     let overall = OverallStats {
+        input_file_path: input_path_str,
         start_time_local,
         start_time_utc,
         iterations: args.iterations,

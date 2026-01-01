@@ -7,6 +7,10 @@ pub struct Args {
     #[arg(long, default_value_t = 1)]
     #[arg(help = "Number of times to evaluate each expression (must be >= 1)")]
     pub iterations: usize,
+
+    #[arg(long, default_value = "complex_expressions-max.json")]
+    #[arg(help = "Input file path (absolute or relative to resources/ directory)")]
+    pub input: String,
 }
 
 impl Args {

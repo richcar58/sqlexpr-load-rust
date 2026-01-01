@@ -2,12 +2,13 @@
 
 ## Overall Statistics
 
-- **Start Time (Local)**: 2025-12-18 09:11:18 -06:00
-- **Start Time (UTC)**: 2025-12-18 15:11:18 UTC
+- **Start Time (Local)**: 2026-01-01 12:15:33 -06:00
+- **Start Time (UTC)**: 2026-01-01 18:15:33 UTC
+- **Input File**: /home/rich/git/sqlexpr-load-rust/resources/complex_expressions-limited.json
 - **Iterations**: 100
 - **Total Expressions Evaluated**: 10000
 - **Total Evaluations Executed**: 1000000
-- **Total Execution Time**: 81232.737 ms
+- **Total Execution Time**: 86753.117 ms
 - **Failed Evaluations**: 0
 
 ## Results by Complexity Class
@@ -16,11 +17,11 @@
 
 |    Metric     | Milliseconds  |
 |---------------|---------------|
-| Total Time    |    363.359860 |
-| Min Time      |      0.000451 |
-| Max Time      |      0.154331 |
-| Average Time  |      0.007267 |
-| Std Deviation |      0.009999 |
+| Total Time    |    342.567255 |
+| Min Time      |      0.000461 |
+| Max Time      |      0.129203 |
+| Average Time  |      0.006851 |
+| Std Deviation |      0.009155 |
 
 - **Total Evaluations**: 50000
 - **Unique Expressions**: 500
@@ -29,11 +30,11 @@
 
 |    Metric     | Milliseconds  |
 |---------------|---------------|
-| Total Time    |    515.227980 |
-| Min Time      |      0.000721 |
-| Max Time      |      0.700391 |
-| Average Time  |      0.010305 |
-| Std Deviation |      0.011321 |
+| Total Time    |    537.253718 |
+| Min Time      |      0.000701 |
+| Max Time      |      0.101080 |
+| Average Time  |      0.010745 |
+| Std Deviation |      0.011347 |
 
 - **Total Evaluations**: 50000
 - **Unique Expressions**: 500
@@ -42,11 +43,11 @@
 
 |    Metric     | Milliseconds  |
 |---------------|---------------|
-| Total Time    |    652.226284 |
-| Min Time      |      0.001022 |
-| Max Time      |      0.430251 |
-| Average Time  |      0.013045 |
-| Std Deviation |      0.012319 |
+| Total Time    |    717.837814 |
+| Min Time      |      0.001021 |
+| Max Time      |      0.151186 |
+| Average Time  |      0.014357 |
+| Std Deviation |      0.013193 |
 
 - **Total Evaluations**: 50000
 - **Unique Expressions**: 500
@@ -55,11 +56,11 @@
 
 |    Metric     | Milliseconds  |
 |---------------|---------------|
-| Total Time    |    840.051183 |
-| Min Time      |      0.001362 |
-| Max Time      |      0.142629 |
-| Average Time  |      0.016801 |
-| Std Deviation |      0.014157 |
+| Total Time    |    914.871177 |
+| Min Time      |      0.001212 |
+| Max Time      |      0.127510 |
+| Average Time  |      0.018297 |
+| Std Deviation |      0.015025 |
 
 - **Total Evaluations**: 50000
 - **Unique Expressions**: 500
@@ -68,11 +69,11 @@
 
 |    Metric     | Milliseconds  |
 |---------------|---------------|
-| Total Time    |   1052.260106 |
-| Min Time      |      0.001572 |
-| Max Time      |      0.193114 |
-| Average Time  |      0.021045 |
-| Std Deviation |      0.015589 |
+| Total Time    |   1060.669372 |
+| Min Time      |      0.001543 |
+| Max Time      |      0.176964 |
+| Average Time  |      0.021213 |
+| Std Deviation |      0.016427 |
 
 - **Total Evaluations**: 50000
 - **Unique Expressions**: 500
@@ -81,11 +82,11 @@
 
 |    Metric     | Milliseconds  |
 |---------------|---------------|
-| Total Time    |   1127.261615 |
-| Min Time      |      0.001773 |
-| Max Time      |      0.585835 |
-| Average Time  |      0.022545 |
-| Std Deviation |      0.016472 |
+| Total Time    |   1268.088404 |
+| Min Time      |      0.001843 |
+| Max Time      |      0.179870 |
+| Average Time  |      0.025362 |
+| Std Deviation |      0.017917 |
 
 - **Total Evaluations**: 50000
 - **Unique Expressions**: 500
@@ -94,11 +95,11 @@
 
 |    Metric     | Milliseconds  |
 |---------------|---------------|
-| Total Time    |   1284.359352 |
-| Min Time      |      0.002184 |
-| Max Time      |      0.396939 |
-| Average Time  |      0.025687 |
-| Std Deviation |      0.017290 |
+| Total Time    |   1479.668342 |
+| Min Time      |      0.002084 |
+| Max Time      |      0.573281 |
+| Average Time  |      0.029593 |
+| Std Deviation |      0.018393 |
 
 - **Total Evaluations**: 50000
 - **Unique Expressions**: 500
@@ -107,11 +108,11 @@
 
 |    Metric     | Milliseconds  |
 |---------------|---------------|
-| Total Time    |   1452.481914 |
-| Min Time      |      0.002254 |
-| Max Time      |      0.221567 |
-| Average Time  |      0.029050 |
-| Std Deviation |      0.018905 |
+| Total Time    |   1627.894026 |
+| Min Time      |      0.002264 |
+| Max Time      |      0.157066 |
+| Average Time  |      0.032558 |
+| Std Deviation |      0.019088 |
 
 - **Total Evaluations**: 50000
 - **Unique Expressions**: 500
@@ -120,11 +121,11 @@
 
 |    Metric     | Milliseconds  |
 |---------------|---------------|
-| Total Time    |   1658.165984 |
-| Min Time      |      0.002675 |
-| Max Time      |      0.665616 |
-| Average Time  |      0.033163 |
-| Std Deviation |      0.020262 |
+| Total Time    |   1795.595209 |
+| Min Time      |      0.002665 |
+| Max Time      |      0.129905 |
+| Average Time  |      0.035912 |
+| Std Deviation |      0.019433 |
 
 - **Total Evaluations**: 50000
 - **Unique Expressions**: 500
@@ -133,11 +134,11 @@
 
 |    Metric     | Milliseconds  |
 |---------------|---------------|
-| Total Time    |   1863.742563 |
-| Min Time      |      0.003095 |
-| Max Time      |      0.163699 |
-| Average Time  |      0.037275 |
-| Std Deviation |      0.021160 |
+| Total Time    |   1937.734125 |
+| Min Time      |      0.002966 |
+| Max Time      |      0.126709 |
+| Average Time  |      0.038755 |
+| Std Deviation |      0.020203 |
 
 - **Total Evaluations**: 50000
 - **Unique Expressions**: 500
@@ -146,11 +147,11 @@
 
 |    Metric     | Milliseconds  |
 |---------------|---------------|
-| Total Time    |   2653.944327 |
-| Min Time      |      0.004519 |
-| Max Time      |      0.689230 |
-| Average Time  |      0.053079 |
-| Std Deviation |      0.024338 |
+| Total Time    |   2926.300485 |
+| Min Time      |      0.004459 |
+| Max Time      |      0.199326 |
+| Average Time  |      0.058526 |
+| Std Deviation |      0.025114 |
 
 - **Total Evaluations**: 50000
 - **Unique Expressions**: 500
@@ -159,11 +160,11 @@
 
 |    Metric     | Milliseconds  |
 |---------------|---------------|
-| Total Time    |   3531.052907 |
-| Min Time      |      0.006352 |
-| Max Time      |      0.367643 |
-| Average Time  |      0.070621 |
-| Std Deviation |      0.026554 |
+| Total Time    |   3785.717087 |
+| Min Time      |      0.006191 |
+| Max Time      |      0.506726 |
+| Average Time  |      0.075714 |
+| Std Deviation |      0.027873 |
 
 - **Total Evaluations**: 50000
 - **Unique Expressions**: 500
@@ -172,11 +173,11 @@
 
 |    Metric     | Milliseconds  |
 |---------------|---------------|
-| Total Time    |   4464.715306 |
-| Min Time      |      0.025388 |
-| Max Time      |      0.901910 |
-| Average Time  |      0.089294 |
-| Std Deviation |      0.028847 |
+| Total Time    |   4749.856423 |
+| Min Time      |      0.007895 |
+| Max Time      |      0.379145 |
+| Average Time  |      0.094997 |
+| Std Deviation |      0.030710 |
 
 - **Total Evaluations**: 50000
 - **Unique Expressions**: 500
@@ -185,11 +186,11 @@
 
 |    Metric     | Milliseconds  |
 |---------------|---------------|
-| Total Time    |   5337.120421 |
-| Min Time      |      0.026930 |
-| Max Time      |      0.630329 |
-| Average Time  |      0.106742 |
-| Std Deviation |      0.030896 |
+| Total Time    |   5529.471172 |
+| Min Time      |      0.027221 |
+| Max Time      |      0.305116 |
+| Average Time  |      0.110589 |
+| Std Deviation |      0.029515 |
 
 - **Total Evaluations**: 50000
 - **Unique Expressions**: 500
@@ -198,11 +199,11 @@
 
 |    Metric     | Milliseconds  |
 |---------------|---------------|
-| Total Time    |   6265.119471 |
-| Min Time      |      0.043923 |
-| Max Time      |      0.857918 |
-| Average Time  |      0.125302 |
-| Std Deviation |      0.033928 |
+| Total Time    |   6628.109036 |
+| Min Time      |      0.049092 |
+| Max Time      |      1.836143 |
+| Average Time  |      0.132562 |
+| Std Deviation |      0.033151 |
 
 - **Total Evaluations**: 50000
 - **Unique Expressions**: 500
@@ -211,11 +212,11 @@
 
 |    Metric     | Milliseconds  |
 |---------------|---------------|
-| Total Time    |   7004.329891 |
-| Min Time      |      0.045997 |
-| Max Time      |      0.623596 |
-| Average Time  |      0.140087 |
-| Std Deviation |      0.030512 |
+| Total Time    |   7579.441510 |
+| Min Time      |      0.063520 |
+| Max Time      |      0.288935 |
+| Average Time  |      0.151589 |
+| Std Deviation |      0.032718 |
 
 - **Total Evaluations**: 50000
 - **Unique Expressions**: 500
@@ -224,11 +225,11 @@
 
 |    Metric     | Milliseconds  |
 |---------------|---------------|
-| Total Time    |   8080.809217 |
-| Min Time      |      0.054032 |
-| Max Time      |      0.929373 |
-| Average Time  |      0.161616 |
-| Std Deviation |      0.032548 |
+| Total Time    |   8566.740053 |
+| Min Time      |      0.084159 |
+| Max Time      |      0.327147 |
+| Average Time  |      0.171335 |
+| Std Deviation |      0.030431 |
 
 - **Total Evaluations**: 50000
 - **Unique Expressions**: 500
@@ -237,11 +238,11 @@
 
 |    Metric     | Milliseconds  |
 |---------------|---------------|
-| Total Time    |   8946.223500 |
-| Min Time      |      0.071234 |
-| Max Time      |      0.966703 |
-| Average Time  |      0.178924 |
-| Std Deviation |      0.032622 |
+| Total Time    |   9416.150626 |
+| Min Time      |      0.100339 |
+| Max Time      |      0.753511 |
+| Average Time  |      0.188323 |
+| Std Deviation |      0.032048 |
 
 - **Total Evaluations**: 50000
 - **Unique Expressions**: 500
@@ -250,11 +251,11 @@
 
 |    Metric     | Milliseconds  |
 |---------------|---------------|
-| Total Time    |  10660.708161 |
-| Min Time      |      0.107303 |
-| Max Time      |      0.944772 |
-| Average Time  |      0.213214 |
-| Std Deviation |      0.032225 |
+| Total Time    |  11486.323362 |
+| Min Time      |      0.139483 |
+| Max Time      |      1.056323 |
+| Average Time  |      0.229726 |
+| Std Deviation |      0.027885 |
 
 - **Total Evaluations**: 50000
 - **Unique Expressions**: 500
@@ -263,15 +264,15 @@
 
 |    Metric     | Milliseconds  |
 |---------------|---------------|
-| Total Time    |  13479.577291 |
-| Min Time      |      0.172274 |
-| Max Time      |      1.001319 |
-| Average Time  |      0.269592 |
-| Std Deviation |      0.024671 |
+| Total Time    |  14402.827403 |
+| Min Time      |      0.216769 |
+| Max Time      |      0.827561 |
+| Average Time  |      0.288057 |
+| Std Deviation |      0.019952 |
 
 - **Total Evaluations**: 50000
 - **Unique Expressions**: 500
 
 ---
 
-Generated: 2025-12-18 09:12:40
+Generated: 2026-01-01 12:17:00

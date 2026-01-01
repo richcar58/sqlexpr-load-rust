@@ -11,6 +11,7 @@ pub struct FailedTest {
 
 /// Overall statistics across all complexity classes
 pub struct OverallStats {
+    pub input_file_path: String,
     pub start_time_local: chrono::DateTime<chrono::Local>,
     pub start_time_utc: chrono::DateTime<chrono::Utc>,
     pub iterations: usize,
@@ -42,6 +43,10 @@ pub fn generate_timings_report(
     report.push_str(&format!(
         "- **Start Time (UTC)**: {}\n",
         overall.start_time_utc.format("%Y-%m-%d %H:%M:%S %Z")
+    ));
+    report.push_str(&format!(
+        "- **Input File**: {}\n",
+        overall.input_file_path
     ));
     report.push_str(&format!(
         "- **Iterations**: {}\n",
