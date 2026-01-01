@@ -139,7 +139,7 @@ sqlexpr-load-rust/
 
 ## How It Works
 
-1. **Load**: Reads test expressions from `resources/complex_expressions.json`
+1. **Load**: Reads test expressions from `resources/complex_expressions-max.json` by default
 2. **Calculate**: Determines complexity class for each expression (count of AND/OR operators)
 3. **Evaluate**: Runs each expression N times (specified by `--iterations`)
 4. **Time**: Measures execution duration with microsecond precision
