@@ -18,15 +18,17 @@ The harness reads test data from an input JSON file (default: `resources/complex
 ## Input Data
 
 The test expressions are read from:
-- **File**: `resources/complex_expressions.json`
+- **File**: `resources/complex_expressions-max.json`
 - **Format**: JSON array of objects, each containing:
   - `expr`: A boolean SQL expression string (e.g., `"(s69 <= 'banana') OR (s57 < 'banana')"`)
   - `value_map`: A HashMap of variable bindings (e.g., `{"s57": "a", "s69": "bananaz"}`)
 
+**NOTE:** The *resources/complex_expressions-max.json* default input file exercises an extended SQL syntax, whereas *resources/complex_expressions-limited.json* exercises standard SQL syntax.  For example, the extended syntax accepts both numbers and strings in IN lists; standard syntax accepts only strings in IN lists.
+
 ## Building the Project
 
 ### Prerequisites
-- Rust toolchain (1.70 or later recommended)
+- Rust toolchain (1.89 or later recommended)
 - Cargo package manager
 
 ### Compile Commands
